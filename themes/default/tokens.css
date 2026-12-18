@@ -1,0 +1,169 @@
+/*
+ * Design Tokens — Paper Blog (Synced with Limerence / NewWeb)
+ * -----------------------------------------------------------------------------
+ * Shared Warm Paper & Calm Carbon monochrome system.
+ * Local Newsreader faces are hosted under fonts/ for restrained prose emphasis.
+ */
+
+@font-face {
+  font-family: Newsreader;
+  src: url(fonts/newsreader-400-normal/font.woff2) format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Newsreader;
+  src: url(fonts/newsreader-400-italic/font.woff2) format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* --- Surface & Border Polarity (Warm Paper Light — Radix Sand inspired) --- */
+  --bg-page: #FCFCFB;
+  --bg-subtle: #F4F4F1;
+  --bg-hover: rgba(28, 28, 26, 0.038);
+
+  /* Three calibrated ink steps (>= 4.5:1 AA against #FCFCFB) */
+  --text-primary: #1C1C1A;
+  --text-secondary: #5C5B56;
+  --text-tertiary: #73726C;
+
+  /* Hairline dividers & interactive strokes */
+  --border-hairline: rgba(28, 28, 26, 0.08);
+  --border-strong: rgba(28, 28, 26, 0.22);
+  --underline-rest: rgba(28, 28, 26, 0.22);
+  --underline-hover: rgba(28, 28, 26, 0.72);
+
+  /* Semantic alert ink (password unlock error) */
+  --danger: #973E34;
+
+  /* Browser chrome accents */
+  --selection-bg: rgba(28, 28, 26, 0.11);
+  --selection-text: #1C1C1A;
+  --focus-ring: rgba(28, 28, 26, 0.38);
+  --scrollbar-thumb: rgba(28, 28, 26, 0.16);
+  --scrollbar-thumb-hover: rgba(28, 28, 26, 0.32);
+
+  /* --- Typography --- */
+  --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'HarmonyOS Sans SC',
+    'Noto Sans SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif-italic: 'Newsreader', 'Instrument Serif', 'Iowan Old Style',
+    Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo,
+    Consolas, monospace;
+
+  --text-xs: 0.8125rem;    /* 13px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-md: 0.9375rem;    /* 15px */
+  --text-base: 0.96875rem; /* 15.5px */
+  --text-lg: 1.0625rem;    /* 17px */
+  --text-xl: 1.25rem;      /* 20px */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  --leading-tight: 1.4;
+  --leading-snug: 1.55;
+  --leading-body: 1.75;
+
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0em;
+
+  /* --- Layout & Measure --- */
+  --measure-page: 640px;
+  --measure-prose: 64ch;
+
+  --page-pad-x: clamp(20px, 5vw, 32px);
+  --page-pad-top: clamp(44px, 7.2vh, 72px);
+  --page-pad-bottom: clamp(48px, 6.8vh, 72px);
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+
+  --space-section: var(--space-12);
+  --space-heading-gap: var(--space-3);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+
+  /* --- Motion --- */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+}
+
+/* Explicit light override */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* System Dark Mode (works even when JS is disabled) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #141413;
+    --bg-subtle: #1E1E1C;
+    --bg-hover: rgba(237, 237, 234, 0.048);
+
+    --text-primary: #EDEDEA;
+    --text-secondary: #A1A09A;
+    --text-tertiary: #82817B;
+
+    --border-hairline: rgba(237, 237, 234, 0.09);
+    --border-strong: rgba(237, 237, 234, 0.24);
+    --underline-rest: rgba(237, 237, 234, 0.24);
+    --underline-hover: rgba(237, 237, 234, 0.78);
+
+    --danger: #F3A69B;
+
+    --selection-bg: rgba(237, 237, 234, 0.16);
+    --selection-text: #EDEDEA;
+    --focus-ring: rgba(237, 237, 234, 0.42);
+    --scrollbar-thumb: rgba(237, 237, 234, 0.18);
+    --scrollbar-thumb-hover: rgba(237, 237, 234, 0.34);
+  }
+}
+
+/* Explicit dark override */
+:root[data-theme="dark"],
+:root.dark {
+  color-scheme: dark;
+
+  --bg-page: #141413;
+  --bg-subtle: #1E1E1C;
+  --bg-hover: rgba(237, 237, 234, 0.048);
+
+  --text-primary: #EDEDEA;
+  --text-secondary: #A1A09A;
+  --text-tertiary: #82817B;
+
+  --border-hairline: rgba(237, 237, 234, 0.09);
+  --border-strong: rgba(237, 237, 234, 0.24);
+  --underline-rest: rgba(237, 237, 234, 0.24);
+  --underline-hover: rgba(237, 237, 234, 0.78);
+
+  --danger: #F3A69B;
+
+  --selection-bg: rgba(237, 237, 234, 0.16);
+  --selection-text: #EDEDEA;
+  --focus-ring: rgba(237, 237, 234, 0.42);
+  --scrollbar-thumb: rgba(237, 237, 234, 0.18);
+  --scrollbar-thumb-hover: rgba(237, 237, 234, 0.34);
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{title}}{{#unless (eq title site.title)}} · {{site.title}}{{/unless}}</title>
+  <meta name="description" content="{{#if post.description}}{{post.description}}{{else}}{{site.description}}{{/if}}">
+  <meta name="color-scheme" content="light dark">
+  {{#if canonical}}<link rel="canonical" href="{{canonical}}">{{/if}}
+  <link rel="alternate" type="application/rss+xml" title="{{site.title}}" href="/feed.xml">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1C1A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6v12h8'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('limerence-theme');
+        var effective;
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+          effective = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          effective = 'dark';
+        } else {
+          effective = 'light';
+        }
+        document.documentElement.setAttribute('data-effective-theme', effective);
+        document.documentElement.classList.toggle('dark', effective === 'dark');
+      } catch (_err) {
+        document.documentElement.setAttribute('data-effective-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="/assets/style.css">
+  {{#if post}}<link rel="stylesheet" href="/assets/article.css">{{/if}}
+  <script src="/assets/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="/">{{site.title}}</a>
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/"{{#if (eq kind 'index')}} aria-current="page"{{/if}}>文章</a>
+          <a href="/archive/"{{#if (eq kind 'archive')}} aria-current="page"{{/if}}>归档</a>
+          {{#if site.home}}
+          <a class="nav-external" href="{{site.home}}">
+            <span>主页</span>
+            <svg class="icon icon-external" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7h10v10"/>
+              <path d="M7 17 17 7"/>
+            </svg>
+          </a>
+          {{/if}}
+        </nav>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="切换配色"
+          aria-pressed="false"
+        >
+          <svg class="icon theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.5a6.5 6.5 0 0 0 8.5 8.5 8.5 8.5 0 1 1-8.5-8.5Z"/>
+          </svg>
+          <svg class="icon theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>

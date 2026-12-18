@@ -1,0 +1,64 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - name: Verify container and backend-independent static reading
+        env:
+          BETTER_AUTH_URL: https://blog.example.invalid
+        run: |
+          export BETTER_AUTH_SECRET=$(openssl rand -hex 32)
+          docker compose config --quiet
+          docker compose build app
+          docker compose run --rm -T app pnpm blog rebuild
+          docker compose run --rm -T app node --import tsx --input-type=module - > /tmp/restore-media <<'NODE'
+          import { createHash } from 'node:crypto'
+          import { readFileSync } from 'node:fs'
+          import { join } from 'node:path'
+          import sharp from 'sharp'
+          import { connect } from './server/database/schema.ts'
+          import { action, save } from './server/services/articles.ts'
+          import { createBackup, restoreBackup } from './server/services/backups.ts'
+          import { upload, uploads } from './server/services/media.ts'
+
+          const store = connect()
+          try {
+            const image = sharp({ create: { width: 8, height: 8, channels: 3, background: '#537aa8' } })
+            const { url } = await upload(await image.png().toBuffer())
+            const digest = createHash('sha256').update(readFileSync(join(uploads(), url.slice(7)))).digest('hex')
+            const draft = await save(store, { title: '恢复测试', markdown: '封面', cover: url })
+            await action(store, 'publish', draft)
+            const snapshot = await createBackup(store)
+            await action(store, 'purge', await action(store, 'trash', draft))
+            await action(store, 'remove-media', { url })
+            await restoreBackup(store, snapshot.id)
+            console.log(url, digest)
+          } finally {
+            store.db.close()
+          }
+          NODE
+          docker compose up -d
+          docker compose exec -T web nginx -t
+          curl --retry 10 --retry-connrefused --fail -sS http://127.0.0.1:8080/admin -o /dev/null
+          curl -fsS http://127.0.0.1:8080/ -o /tmp/online.html
+          docker compose stop app
+          curl -fsS http://127.0.0.1:8080/ -o /tmp/static.html
+          cmp /tmp/online.html /tmp/static.html
+          read -r media digest < /tmp/restore-media
+          curl -fsS "http://127.0.0.1:8080$media" -o /tmp/restored.webp
+          echo "$digest  /tmp/restored.webp" | sha256sum --check -

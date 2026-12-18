@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <title>海边的第一盏灯</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#5a7399"/><stop offset=".62" stop-color="#b5b4bf"/><stop offset="1" stop-color="#fad6af"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#a4aabe"/><stop offset="1" stop-color="#415b7b"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ffdf95" stop-opacity=".85"/><stop offset="1" stop-color="#ffcd77" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v367H0z"/>
+  <path fill="#f5d1bd" opacity=".34" d="m0 181 212 18 66 14 190 12-468-12zm1200-54-245 42-77 20-151 13 473-30z"/>
+  <path fill="#9497aa" d="M0 330 Q90 279 131 294T245 312L329 288 470 330 532 319 668 354 756 317 Q839 284 957 319L1064 255 1200 284V385H0Z"/>
+  <path fill="#687e9c" d="M0 303 77 317 150 339 286 355 397 351 472 361H690L812 350 901 325 946 330 1024 297 1081 306 1200 274V373H0Z"/>
+  <path fill="url(#water)" d="M0 366h1200v254H0z"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#e0d5cc" opacity=".7" stroke-width="2" d="M91 384h124m23 0h46m104 11h68m64-9h109m21 0h50m164 13h43M15 474h166m70 0h30m162-36h43m66-16h96m58 52h120M322 530h123m-329 40h243m66-12h54M16 501h57"/>
+    <path stroke="#4d6584" stroke-width="2" d="M194 414h128m115 52h103m-486-15h35m456 91h73m-153 47h100m-324-86h40"/>
+    <path stroke="#ffe2ad" stroke-width="4" d="M653 373h12m-22 10h34m-27 9h18m-25 23h33m-19 8h8m-28 23h39m-19 17h8m-34 15h25m-23 25h32m-55 30h68"/>
+    <path stroke="#465774" stroke-width="3" d="M195 137q11-4 20 5 5-10 14-11m44 34q8-2 14 3 3-7 11-8m-133-44q7-2 13 3 4-8 12-8"/>
+  </g>
+  <path fill="#374961" d="M1200 408 550 620H1200Z"/>
+  <path fill="#657384" d="M1200 425 664 620H1200Z"/>
+  <path fill="#b6a491" d="M1200 437 768 620H667Z"/>
+  <g fill="none" stroke="#26374c">
+    <path stroke-width="6" d="M1200 368 542 549m112-31v76m126-111v64m105-93v53m84-77v48m72-67v46m65-64v38m58-55v36"/>
+    <path stroke-width="3" d="M1200 383 542 582"/>
+    <path stroke-width="11" d="M767 574V210Q767 123 666 123"/>
+    <path stroke-width="6" d="M959 498V299Q959 253 901 253M1083 451V343Q1083 311 1044 311M1159 425V355Q1159 338 1132 338"/>
+  </g>
+  <circle cx="660" cy="132" r="103" fill="url(#glow)"/>
+  <ellipse cx="660" cy="133" rx="28" ry="9" fill="#fff5c2"/>
+  <path fill="#26374c" d="M625 131q3-19 37-15t31 15zm251 127q3-10 22-10t21 10zm152 56q4-7 14-7t14 7zm94 26q8-9 18 0zM754 580l4-71h19l5 71z"/>
+</svg>

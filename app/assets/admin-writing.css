@@ -1,0 +1,139 @@
+.desk :is(.manuscript, .post-history) select {
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 0.84375rem;
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.desk :is(.manuscript, .post-history) select:is(:hover, :focus) {
+  border-color: var(--ink);
+}
+
+.desk .writing-check {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 32px;
+  min-width: 32px;
+  cursor: pointer;
+}
+
+.desk .writing-check input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  cursor: inherit;
+}
+
+.desk .writing-check:hover {
+  color: var(--ink);
+}
+
+.desk :is(.manuscript, .post-history) .cover-thumb {
+  width: min(100%, 164px);
+  max-height: 108px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.desk .post-history .history-body {
+  padding: 20px;
+}
+
+.desk .post-history .history-desc {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.desk .post-history pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 0.875rem/1.75 var(--code);
+  padding: 14px 16px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.desk .library video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.desk [data-testid="editor"] .dialog-head {
+  z-index: 1;
+}
+
+.desk .library > * {
+  min-width: 0;
+}
+
+/* 多行任务的拖动手柄和勾选框要与首行文字对齐。 */
+.rich .milkdown {
+  --writing-size: 0.96875rem;
+  --writing-leading: 1.75;
+  --first-line: calc(var(--writing-size) * var(--writing-leading) + 8px);
+}
+
+.rich .milkdown .ProseMirror {
+  font-size: var(--writing-size);
+  line-height: var(--writing-leading);
+}
+
+.rich .milkdown .ProseMirror p {
+  line-height: var(--writing-leading);
+}
+
+.rich .milkdown .milkdown-list-item-block .list-item > .label-wrapper,
+.rich .milkdown .milkdown-block-handle {
+  height: var(--first-line);
+}
+
+.rich .milkdown .label-wrapper .label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rich .milkdown .label-wrapper :is(.checked, .unchecked) svg {
+  transition: fill 150ms var(--ease-out);
+}
+
+.rich .milkdown .label-wrapper .checked svg {
+  fill: var(--ink);
+}
+
+.desk .post-list .select-title {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.desk .select-title .post-label {
+  min-width: 0;
+}
+
+.post-list .writing-check {
+  flex: 0 0 32px;
+}
+
+@media (max-width: 760px) {
+  .desk .post-history .history-body {
+    padding: 14px;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "exclude": ["node_modules", ".tools", ".output", "data"],
+  "include": [
+    ".nuxt/nuxt.d.ts",
+    "app/**/*",
+    "shared/**/*",
+    "scripts/**/*.ts",
+    "tests/**/*.ts",
+    "server/**/*.ts",
+    "nuxt.config.ts",
+    "playwright.config.ts"
+  ]
+}

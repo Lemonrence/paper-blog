@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:?Set HTTPS origin}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set random secret}
+      BLOG_THEME: ${BLOG_THEME:-themes/default}
+      BLOG_TRUSTED_PROXY: ${BLOG_TRUSTED_PROXY:-}
+    volumes:
+      - private:/app/data
+      - published:/app/data/published
+      - ./themes:/app/themes:ro
+      - ${BACKUP_DIR:-./backups}:/app/backups
+  web:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ['127.0.0.1:8080:80']
+    volumes:
+      - published:/srv:ro
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+volumes:
+  private:
+  published:

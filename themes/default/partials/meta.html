@@ -1,0 +1,9 @@
+<div class="meta">
+  {{#if pinned}}<strong class="meta-pinned">置顶</strong>{{/if}}
+  {{#if category}}<a class="meta-link" href="{{category.url}}">{{category.name}}</a>{{/if}}
+  <time datetime="{{date}}">{{date}}</time>
+  {{#if (eq @root.kind 'post')}}
+    {{#if readingMinutes}}<span class="reading-stats">{{wordCount}} 字 · 约 {{readingMinutes}} 分钟读完</span>{{/if}}
+  {{/if}}
+  {{#each tags}}<a class="meta-tag" href="{{url}}" rel="tag"><span class="tag-hash" aria-hidden="true">#</span>{{name}}</a>{{/each}}
+</div>

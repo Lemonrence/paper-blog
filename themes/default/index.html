@@ -1,0 +1,72 @@
+{{> header}}
+<main id="main">
+  {{#if (eq kind '404')}}
+    <section class="missing">
+      <h1 class="missing-code">404</h1>
+      <p class="missing-copy">没有找到这个页面。</p>
+      <a class="text-link" href="/">返回文章列表</a>
+    </section>
+  {{else}}
+    {{#if (eq kind 'archive')}}
+      <header class="page-head">
+        <h1 class="section-title">文章归档</h1>
+      </header>
+    {{else if (eq kind 'category')}}
+      <header class="page-head">
+        <h1 class="page-title">{{tag}}</h1>
+      </header>
+    {{else if (eq kind 'tag')}}
+      <header class="page-head">
+        <h1 class="page-title"><span class="tag-hash" aria-hidden="true">#</span>{{tag}}</h1>
+      </header>
+    {{else}}
+      {{#if site.description}}<p class="site-bio">{{site.description}}</p>{{/if}}
+      <header class="list-head">
+        <h1 class="section-title">最新文章</h1>
+      </header>
+    {{/if}}
+
+    {{#if posts}}
+      {{#if (eq kind 'archive')}}
+        <div class="archive-years">
+          {{#each (byYear posts)}}
+            <section class="year">
+              <h2 class="year-heading">{{year}}</h2>
+              <ul class="interactive-list archive-list">
+                {{#each entries}}
+                  <li class="list-item">
+                    <a class="row-surface row-link archive-row" href="{{url}}">
+                      <span class="archive-title">{{title}}</span>
+                      <time class="archive-date" datetime="{{date}}">{{monthDay date}}</time>
+                    </a>
+                  </li>
+                {{/each}}
+              </ul>
+            </section>
+          {{/each}}
+        </div>
+      {{else}}
+        <div class="interactive-list entry-list">
+          {{#each posts}}
+            <article class="list-item row-surface entry">
+              <div class="entry-copy">
+                <h2 class="entry-title"><a class="entry-title-link" href="{{url}}">{{title}}</a></h2>
+                {{#if description}}<p class="entry-desc">{{description}}</p>{{/if}}
+                {{> meta}}
+              </div>
+              {{#if cover}}
+                <a class="thumbnail" href="{{url}}" tabindex="-1" aria-label="{{title}}">
+                  <img class="cover" loading="lazy" width="112" height="72" src="{{cover}}" alt="">
+                </a>
+              {{/if}}
+            </article>
+          {{/each}}
+        </div>
+      {{/if}}
+    {{else}}
+      <p class="empty">{{#if (eq kind 'category')}}这个分类下还没有文章。{{else if tag}}这个标签下还没有文章。{{else}}还没有发布文章。{{/if}}</p>
+    {{/if}}
+    {{> pager}}
+  {{/if}}
+</main>
+{{> footer}}
